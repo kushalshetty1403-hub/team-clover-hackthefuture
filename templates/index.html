@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8FAFC">
+  <title>SafeExit — Local PC Safety Check</title>
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="../static/portal_checklist.css">
+  <link rel="stylesheet" href="../static/incident_drafter.css">
+  <script src="../static/app.js" defer></script>
+  <script src="../static/portal_checklist.js" defer></script>
+  <script src="../static/incident_drafter.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SafeExit home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 3.5 27 8v7.4c0 6.1-4.1 11.6-11 13.1C9.1 27 5 21.5 5 15.4V8l11-4.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="m11.5 16 3 3 6-6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">SafeExit</span>
+          <span class="offline-badge"><span class="online-dot"></span>Works Offline <span aria-hidden="true">•</span> On This PC</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <label class="mode-control" for="mode-toggle">
+          <span class="mode-copy">
+            <span class="mode-title" id="mode-title">Simple Mode</span>
+            <span class="mode-caption" id="mode-caption">Plain, gentle words</span>
+          </span>
+          <input id="mode-toggle" class="switch-input" type="checkbox" role="switch" checked aria-label="Simple Mode">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        </label>
+        <button id="scan-button" class="button button-primary" type="button">
+          <span class="button-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M16.2 9a6.3 6.3 0 0 0-11.8-2M3.8 11a6.3 6.3 0 0 0 11.8 2M4.4 3.8v3.8h3.8M15.6 16.2v-3.8h-3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="scan-label">Scan My PC</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome-row" aria-labelledby="welcome-title">
+        <div>
+          <p class="eyebrow">You are not alone — take a breath</p>
+          <h1 id="welcome-title">It is okay. Let's check your computer together.</h1>
+          <p class="welcome-copy">Scams happen to careful people every day. We will look for leftover access first and take things one calm step at a time.</p>
+        </div>
+        <div class="privacy-note">
+          <span class="privacy-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none"><rect x="4" y="8.5" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.7 8.5V6a3.3 3.3 0 1 1 6.6 0v2.5M10 12v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <span><strong>Private to this computer.</strong><br><span>Nothing leaves your PC while you check.</span></span>
+        </div>
+      </section>
+
+      <div class="se-helpline-infobox se-helpline-top" role="note" aria-label="Helpline note">
+        <span class="se-helpline-icon" aria-hidden="true"></span>
+        <div class="se-helpline-text">
+          <div class="se-helpline-lead">
+            <span>Need to talk to someone? Reach helpline</span>
+            <span class="se-helpline-code">1930</span>
+          </div>
+          <p class="se-helpline-sub">
+            Dial <strong>1930</strong> from your mobile phone or another device — calls cannot be placed directly from a laptop.
+          </p>
+        </div>
+      </div>
+
+      <div id="demo-notice" class="demo-notice" role="status" hidden>
+        <span class="demo-dot" aria-hidden="true"></span>
+        Sample preview data <span class="demo-explainer">— showing example items while offline from the scanner</span>
+      </div>
+
+      <section class="risk-card card" aria-labelledby="risk-heading">
+        <div class="risk-main">
+          <div class="risk-label-row">
+            <span class="section-kicker">GENTLE CHECK-IN</span>
+            <span id="scan-time" class="scan-time">Not checked yet</span>
+          </div>
+          <h2 id="risk-heading">Current attention score</h2>
+          <div class="score-row">
+            <span id="risk-score" class="risk-score" aria-label="Risk score not available">—</span>
+            <span id="risk-level" class="risk-badge risk-unknown">Waiting</span>
+          </div>
+          <p id="risk-summary" class="risk-summary">Whenever you are ready, run a scan so we can see what needs your attention.</p>
+        </div>
+        <div class="security-status" aria-label="Windows security status">
+          <div id="defender-status" class="security-pill status-unknown">
+            <span class="status-icon" aria-hidden="true">?</span>
+            <span><span class="status-name">Windows Defender</span><strong class="status-value">Not checked</strong></span>
+          </div>
+          <div id="firewall-status" class="security-pill status-unknown">
+            <span class="status-icon" aria-hidden="true">?</span>
+            <span><span class="status-name">Windows Firewall</span><strong class="status-value">Not checked</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="findings-section" aria-labelledby="findings-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">WHAT WE NOTICED</p>
+            <h2 id="findings-heading">Screen-sharing &amp; startup items</h2>
+          </div>
+          <span id="findings-count" class="count-badge">Waiting</span>
+        </div>
+        <div id="findings-list" class="findings-list" aria-live="polite">
+          <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4M8 10.8l1.8 1.8 3.8-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div><strong>No rush at all</strong><p>Select “Scan My PC” whenever you're ready to see if any remote tools are still open.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="recovery-section card" aria-labelledby="recovery-heading">
+        <div class="recovery-intro">
+          <div>
+            <p class="section-kicker">STEADY RECOVERY STEPS</p>
+            <h2 id="recovery-heading">Protect your accounts &amp; get support</h2>
+          </div>
+          <p class="recovery-note">If you disconnected Wi-Fi during the call, finish closing remote access first—then reconnect on a trusted network or use your phone for these links.</p>
+        </div>
+
+        <div class="checklist" aria-label="Account recovery checklist">
+          <div class="checklist-item">
+            <input id="check-google-apps" type="checkbox" data-check-id="google-apps">
+            <span class="checkmark" aria-hidden="true"></span>
+            <label class="checklist-copy" for="check-google-apps"><strong>Check apps connected to your Google account</strong><span>You can remove access for any app you don't remember allowing.</span></label>
+            <a class="text-link" href="https://myaccount.google.com/linkedapps" target="_blank" rel="noopener noreferrer">Open Google <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="checklist-item report-checklist-item">
+            <input id="check-report-scam" type="checkbox" data-check-id="report-scam">
+            <span class="checkmark" aria-hidden="true"></span>
+            <label class="checklist-copy" for="check-report-scam"><strong>Report the scam in India</strong><span>Use the National Cybercrime Reporting Portal, or call 1930.</span></label>
+            <span class="se-report-actions">
+              <button id="open-portal-checklist-btn" class="se-btn se-btn-primary se-checklist-inline-btn" type="button">1930 / Portal Checklist</button>
+              <a class="text-link" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">Open portal <span aria-hidden="true">↗</span></a>
+              <span class="call-badge">Call 1930</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="report-footer">
+          <div class="report-footnote">
+            <span class="report-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M5 2.8h6l4 4v10.4H5V2.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11 2.8v4h4M7.5 10h5M7.5 13h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span><strong>Keep a record</strong><span>Download a text summary or open the printable report.</span></span>
+          </div>
+          <div class="report-actions">
+            <button id="report-button" class="button button-secondary" type="button">
+              <span class="button-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M10 2.8v9.4m0 0 3.2-3.1M10 12.2 6.8 9.1M3.5 14v2.7h13V14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Download 1930 Report
+            </button>
+            <a class="button button-secondary" href="/report/print" target="_blank" rel="noopener noreferrer">
+              <span class="button-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M5.5 6V3h9v3M5.5 14H4a1.5 1.5 0 0 1-1.5-1.5v-4A1.5 1.5 0 0 1 4 7h12a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 16 14h-1.5M5.5 11.5h9V17h-9v-5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14.2 9.7h.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              Open Printable PDF Report
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div id="portal-checklist-modal" class="se-modal-backdrop" role="presentation" hidden>
+        <section class="se-modal-card" role="dialog" aria-modal="true" aria-labelledby="portal-checklist-title" aria-describedby="portal-checklist-description">
+          <header class="se-modal-header">
+            <div>
+              <span class="se-modal-pill">India cybercrime support</span>
+              <h2 id="portal-checklist-title" class="se-modal-title">Before you report the scam</h2>
+            </div>
+            <button id="close-portal-checklist-btn" class="se-modal-close" type="button" aria-label="Close checklist">&times;</button>
+          </header>
+          <div class="se-modal-body">
+            <p id="portal-checklist-description">Take your time. You can call 1930 for urgent financial cyber fraud help, or submit a report through the National Cybercrime Reporting Portal.</p>
+
+            <section class="se-checklist-group" aria-labelledby="portal-mandatory-heading">
+              <h3 id="portal-mandatory-heading" class="se-group-heading se-group-mandatory">Before you contact support</h3>
+              <ul class="se-checklist-items">
+                <li><label><input type="checkbox" data-checklist-key="contact-bank"><span>Contact your bank using the number on your card or official bank app if money or banking access may be at risk.</span></label></li>
+                <li><label><input type="checkbox" data-checklist-key="call-1930"><span>Call <strong>1930</strong> promptly for financial cyber fraud in India.</span></label></li>
+                <li><label><input type="checkbox" data-checklist-key="preserve-evidence"><span>Keep messages, phone numbers, transaction details, and screenshots as evidence.</span></label></li>
+                <li><label><input type="checkbox" data-checklist-key="secure-device"><span>Close remote access first. Never share an OTP, PIN, password, or card security code.</span></label></li>
+              </ul>
+            </section>
+
+            <section class="se-checklist-group" aria-labelledby="portal-submit-heading">
+              <h3 id="portal-submit-heading" class="se-group-heading se-group-optional">When filling in the portal</h3>
+              <ul class="se-checklist-items">
+                <li><label><input type="checkbox" data-checklist-key="official-portal"><span>Use only the official National Cybercrime Reporting Portal.</span></label></li>
+                <li><label><input type="checkbox" data-checklist-key="accurate-details"><span>Describe what happened clearly and use details you can verify.</span></label></li>
+                <li><label><input type="checkbox" data-checklist-key="reference-number"><span>Save the acknowledgement or reference number after submitting.</span></label></li>
+              </ul>
+            </section>
+
+            <section class="se-sanitizer-box" aria-labelledby="portal-draft-label">
+              <div class="se-sanitizer-top">
+                <label id="portal-draft-label" class="se-sanitizer-label" for="portal-draft-text">Optional incident notes</label>
+                <span id="portal-char-counter" class="se-char-counter">0 / 200 min chars</span>
+              </div>
+              <textarea id="portal-draft-text" rows="5" placeholder="Write a factual summary. Do not include passwords, PINs, or OTPs."></textarea>
+              <div class="se-sanitizer-actions">
+                <button id="clean-portal-text-btn" class="se-btn se-btn-subtle" type="button">Remove unsupported symbols</button>
+                <button id="copy-portal-text-btn" class="se-btn se-btn-secondary" type="button">Copy notes</button>
+                <span id="portal-cleaner-status" class="se-cleaner-status" role="status" aria-live="polite"></span>
+              </div>
+            </section>
+          </div>
+          <footer class="se-modal-footer">
+            <button id="reset-portal-checklist-btn" class="se-btn se-btn-ghost" type="button">Clear checklist</button>
+            <div class="se-footer-right">
+              <button id="done-portal-checklist-btn" class="se-btn se-btn-primary" type="button">Done</button>
+            </div>
+          </footer>
+        </section>
+      </div>
+
+      <footer class="page-footer">
+        <span>SafeExit is a local triage helper. If you're worried about money, contact your bank and call 1930 in India.</span>
+        <span>Take your time. You do not have to do everything at once.</span>
+      </footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
