@@ -1,7 +1,7 @@
-# ScamShield
+# SafeExit
 
 A local-first Windows tool that helps people take stock after a remote-access scam.
-(The app's screen currently shows the name **SafeExit**.)
+
 
 ## The idea
 
