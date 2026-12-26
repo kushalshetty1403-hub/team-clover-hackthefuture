@@ -51,6 +51,3 @@ python -m venv venv
 
 Then open http://127.0.0.1:5000. Running the terminal as Administrator may be needed to close some apps.
 
-## Limitations
-
-ScamShield is a triage aid, not an antivirus. It does not remove malware. It matches apps by process name, so renamed files can be missed, and it does not check services or scheduled tasks.
